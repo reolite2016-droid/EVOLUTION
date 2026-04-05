@@ -1,0 +1,40 @@
+=====================
+CORE SYSTEM GOAL
+================
+
+Convert supplier invoice PDFs into Tally Purchase Voucher XML.
+
+=====================
+BUSINESS RULES (LOCKED)
+=======================
+
+1. Supplier invoice must always be treated as Purchase Voucher.
+2. Supplier ledger must be under Sundry Creditors.
+3. GST handling:
+   * CGST → Input CGST
+   * SGST → Input SGST
+   * IGST → Input IGST
+4. HSN RULE:
+   * HSN is NOT a separate master
+   * HSN must be attached inside stock item
+   * Same item name + different HSN = create new item
+   * Missing HSN = error (do not proceed)
+5. ITEM + UNIT:
+   * If item is created → unit must exist or be created
+6. MASTER FLOW (IMPORTANT):
+   * First check if masters exist
+   * If missing → generate Masters XML first
+   * Then generate Voucher XML
+7. VOUCHER NUMBER RULE:
+   * Voucher number must be SYSTEM GENERATED (NOT invoice number)
+   * Format: SupplierCode + Date + RunningNumber
+   * Must be UNIQUE
+8. INVOICE NUMBER:
+   * Store only as reference
+   * Never use as voucher number
+9. DUPLICATE CHECK:
+   * Supplier GSTIN + Invoice Number + Invoice Date
+   * If same → block duplicate
+10. MASTER CONTROL:
+* All masters must be created ONLY via app
+* No manual creation in Tally allowed

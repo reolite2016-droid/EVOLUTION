@@ -1,0 +1,22 @@
+{
+  "suppliers": {
+    "SUP001": {
+      "name": "Sample Supplier Ltd",
+      "gstin": "27AAAAA0000A1Z5",
+      "ledger": "Sample Supplier Ltd",
+      "group": "Sundry Creditors"
+    }
+  },
+  "ledgers": {
+    "CGST": "Input CGST",
+    "SGST": "Input SGST",
+    "IGST": "Input IGST",
+    "Purchase": "Purchase Account"
+  },
+  "units": ["PCS", "NOS", "KGS", "MTR"],
+  "existing_masters": {
+    "items": [],
+    "ledgers": ["Input CGST", "Input SGST", "Input IGST", "Purchase Account"]
+  },
+  "voucher_running_number": 1001
+}
